@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Validação de Capacidade do Bondinho</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #3a7bd5, #00d2ff);
+      color: #fff;
+      text-align: center;
+      padding: 40px;
+    }
+
+    h1 {
+      margin-bottom: 10px;
+    }
+
+    .container {
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 10px;
+      padding: 20px;
+      width: 320px;
+      margin: auto;
+    }
+
+    label {
+      display: block;
+      margin-top: 10px;
+      font-weight: bold;
+    }
+
+    input {
+      padding: 8px;
+      width: 90%;
+      border: none;
+      border-radius: 5px;
+      margin-top: 5px;
+      text-align: center;
+    }
+
+    button {
+      margin-top: 15px;
+      background-color: #fff;
+      color: #007acc;
+      padding: 10px 20px;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      font-weight: bold;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      background-color: #007acc;
+      color: #fff;
+    }
+
+    #resultado {
+      margin-top: 20px;
+      font-size: 1.2em;
+    }
+  </style>
+</head>
+<body>
+  <h1>Validação da Capacidade do Bondinho</h1>
+  <p>Nesta aula, você aprendeu a coletar entradas de dados do usuário, utilizar estruturas condicionais e validar a capacidade de transporte com base em restrições.</p>
+
+  <div class="container">
+    <label for="alunos">Número de alunos:</label>
+    <input type="number" id="alunos" placeholder="Ex: 40">
+
+    <label for="monitores">Número de monitores:</label>
+    <input type="number" id="monitores" placeholder="Ex: 5">
+
+    <label for="professores">Número de professores (opcional):</label>
+    <input type="number" id="professores" placeholder="Ex: 3">
+
+    <label for="capacidade">Capacidade máxima do bondinho:</label>
+    <input type="number" id="capacidade" value="50">
+
+    <button onclick="verificarCapacidade()">Verificar</button>
+
+    <div id="resultado"></div>
+  </div>
+
+  <p style="margin-top: 30px;">
+    Caso seja necessário, você pode acessar o código criado por meio do link:<br>
+    <a href="#" style="color: #fff; font-weight: bold;">Projeto da Aula – Bondinho</a>
+  </p>
+
+  <script>
+    function verificarCapacidade() {
+      const alunos = parseInt(document.getElementById("alunos").value) || 0;
+      const monitores = parseInt(document.getElementById("monitores").value) || 0;
+      const professores = parseInt(document.getElementById("professores").value) || 0;
+      const capacidade = parseInt(document.getElementById("capacidade").value) || 0;
+
+      const totalPessoas = alunos + monitores + professores;
+      const resultado = document.getElementById("resultado");
+
+      if (totalPessoas <= capacidade && totalPessoas > 0) {
+        resultado.innerHTML = `✅ Pode ir! Total de ${totalPessoas} pessoas.`;
+        resultado.style.color = "#00ff88";
+      } else if (totalPessoas === 0) {
+        resultado.innerHTML = `⚠️ Digite pelo menos uma pessoa.`;
+        resultado.style.color = "#ffcc00";
+      } else {
+        resultado.innerHTML = `❌ Não pode ir! ${totalPessoas} pessoas excedem a capacidade de ${capacidade}.`;
+        resultado.style.color = "#ff5555";
+      }
+    }
+  </script>
+</body>
+</html>
